@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224949-C725-MilneEtAlSharpChshSteeringEllipsoidCentreBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every two-qubit density matrix $\\rho$, let $c$ be the Euclidean distance of the centre of Alice’s steering ellipsoid from the origin. The Clauser–Horne–Shimony–Holt (CHSH) value satisfies\n$$\n\\beta(\\rho)\\le B(c),\\qquad B(t)=\\max\\{2\\sqrt{2(1-t)},\\,2\\}.\n$$\nFor every $t\\in[0,1]$ and every $\\varepsilon>0$, there is a two-qubit density matrix $\\rho$ with centre length exactly $t$ and $\\beta(\\rho)>B(t)-\\varepsilon$.",
+          "title": "Milne–Jennings–Jevtic–Rudolph Conjecture 1 on the Sharp CHSH Bound from the Steering Ellipsoid Centre",
+          "value": "The centre determines a sharp envelope for CHSH nonlocality across all states with that centre length. It gives the exact cutoff $c=1/2$ for the existence of CHSH-violating states at a prescribed length."
+        },
+        "zh": {
+          "statement": "对任意双量子比特密度矩阵 $\\rho$，记 $c$ 为 Alice 的量子导引椭球中心到原点的欧氏距离。Clauser–Horne–Shimony–Holt（CHSH）值满足\n$$\n\\beta(\\rho)\\le B(c),\\qquad B(t)=\\max\\{2\\sqrt{2(1-t)},\\,2\\}.\n$$\n对每个 $t\\in[0,1]$ 和每个 $\\varepsilon>0$，都存在一个双量子比特密度矩阵 $\\rho$，其椭球中心距离恰为 $t$ 且 $\\beta(\\rho)>B(t)-\\varepsilon$。",
+          "title": "Milne–Jennings–Jevtic–Rudolph 关于量子导引椭球中心给出的 CHSH 最优上界的猜想 1",
+          "value": "椭球中心距离决定具有该距离的所有量子态的 CHSH 最优上包络。给定中心距离时，存在违反 CHSH 不等式的状态的精确阈值为 $c=1/2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antony Milne",
+          "David Jennings",
+          "Sania Jevtic",
+          "Terry Rudolph"
+        ],
+        "locator": "arXiv:1404.3951v2, §V, Conjecture 1, printed and PDF p. 3. Figure 2 (top), p. 4, plots the conjectured envelope.",
+        "path": "README.md",
+        "prior_credit": "Milne, Jennings, Jevtic, and Rudolph proposed Conjecture 1 and proved the canonical-state bound in their Theorem 1. Jevtic, Pusey, Jennings, and Rudolph gave the general steering-ellipsoid centre formula, including the pure-marginal convention. TrureTuring’s cited proof establishes the full general-state upper bound and sharpness at every centre length.",
+        "revision": "3ecd5538d2f54f95233407ca841165db0958fe79",
+        "sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e"
+      },
+      "state": "preparing",
+      "target_digest": "c50f2c923fe238a8c40d1728df78cadf357bbd68c8076648646e2ba94bbdb364"
+    }
+  }
 }
