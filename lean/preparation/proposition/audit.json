@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At |b| = 1 the marginal is pure and the joint state is a product. The ellipsoid is the single point a. At b = 0 the formula also gives a.",
+      "clause": "alice-ellipsoid-centre",
+      "conclusion": "The vector is Alice's ellipsoid centre in both branches. Taking its Euclidean length gives the c in Conjecture 1.",
+      "definitions": "The real Pauli traces place Alice on the first tensor factor and Bob on the second. The finite sum is the i-th coordinate of T b. chshCentreLength is the Euclidean norm.",
+      "dependencies": "The formal readouts use the three standard Pauli matrices and the Kronecker product. The centre convention follows Jevtic, Pusey, Jennings and Rudolph, arXiv:1303.4724v2, paragraph starting ‘Now consider a general state’.",
+      "hypotheses": "Density matrices have Bloch length |b| ≤ 1, so the else branch is precisely the |b| < 1 formula on the stated domain.",
+      "nonvacuity": "The maximally mixed state realizes b = 0. The projector onto |00⟩ realizes |b| = 1.",
+      "quantifiers": "The centre is calculated for every trace-one positive semidefinite two-qubit matrix, with indices i and j in Fin 3.",
+      "scope_and_credit": "Milne et al. §I uses Alice's steering ellipsoid under measurements by Bob and identifies its centre in the canonical state in Eq. (1). The companion paper specifies the general centre and pure marginal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident and opposite Bob settings are included. Either the sum or the difference may vanish.",
+      "clause": "chsh-measurement",
+      "conclusion": "The supremum of the expectation moduli is the source's maximal CHSH value, with local threshold 2.",
+      "definitions": "chshCentreSpin is the Pauli linear combination for a real direction. chshCentreBell has the required sum and difference of Bob's settings. The complex norm is the modulus of the trace.",
+      "dependencies": "The target needs Mathlib matrix, Kronecker product and real supremum definitions.",
+      "hypotheses": "Each direction is unit. The Bell operator and state are Hermitian for the source's density matrices, so the trace expectation is real.",
+      "nonvacuity": "The four unit spheres have a nonempty compact product. The trace and modulus are continuous in the settings, so the value set is compact and its real supremum is attained.",
+      "quantifiers": "All four unit directions in real 3-space are independently chosen. Directions may coincide.",
+      "scope_and_credit": "Milne et al. §II, p. 2 defines the optimized CHSH expectation. The spectral formula given there for canonical states is only used in the paper's canonical analysis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branches meet at c = 1/2. At c = 0 the bound is 2√2. At c = 1 the bound is 2.",
+      "clause": "general-upper-bound",
+      "conclusion": "The non-strict inequality in §V holds with the same two branches and normalization.",
+      "definitions": "The target computes the absolute CHSH maximum and Alice centre length as above. chshCentreBound is max (2 * Real.sqrt (2 * (1 - t))) 2.",
+      "dependencies": "The target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.Matrix.Kronecker. The pinned upstream result's first conjunct is universal_bound.",
+      "hypotheses": "The matrix is positive semidefinite and its trace equals one. The general-state formulation includes arbitrary Bob marginals.",
+      "nonvacuity": "Both mixed states and pure projectors meet the density hypotheses. The separate sharpness clause supplies a density matrix for every prescribed c in [0,1].",
+      "quantifiers": "The state ranges over all complex matrices with row and column type Fin 2 × Fin 2 subject to the two density conditions.",
+      "scope_and_credit": "Antony Milne, David Jennings, Sania Jevtic and Terry Rudolph proposed the general upper bound in Conjecture 1. The paper's Theorem 1 proves the canonical-state special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes t = 0, 1/2 and 1. The pinned proof attains the bound for t ≤ 1/2 and at t = 1, and uses an approximating family for 1/2 < t < 1.",
+      "clause": "pointwise-sharpness",
+      "conclusion": "Every smaller value than B(t) fails to be an upper bound at that t.",
+      "definitions": "At fixed t the least upper bound is characterized by the universal inequality and arbitrary positive-error witnesses in the same fibre.",
+      "dependencies": "The second conjunct of the pinned SteeringEllipsoidCHSH.result establishes the pointwise witnesses. Its definitions agree with the frozen target through the equalities in Solution.lean.",
+      "hypotheses": "The witnesses are density matrices on the same two-qubit space and have centre length exactly t.",
+      "nonvacuity": "The pinned construction R(t,0) works for t ≤ 1/2. In the interior of the upper interval it uses R(t,2/(2+ε)). At t = 1 it uses |00⟩⟨00|.",
+      "quantifiers": "Each prescribed real t in the closed unit interval and each positive real ε have a state witness.",
+      "scope_and_credit": "The pointwise reading of ‘tightly bounded’ follows the envelope in Figure 2, top panel. The original article gives numerical evidence for general states. TrureTuring Blueprint Theorem 1.23 and the fixed Lean declaration prove both the inequality and tightness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfc587562993fd15a35048504b7482f8d777df185cc9a3f7cf13094e21dde91a",
+  "repository": "lean4human/L4H-20261208-224949-C725-MilneEtAlSharpChshSteeringEllipsoidCentreBound",
+  "reviewer_operation": "site-review-YdTvOLDm8yAf4QcnKSkuxRg1VOwhoDzU_j3hVZtAlfI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the fixed arXiv v2 PDF and its §V, Conjecture 1, with §I, §II, Figure 2, the cited companion centre formula, both publication languages, the frozen manuscript and the exact Target.lean at 3ecd5538d2f54f95233407ca841165db0958fe79. The four independently chosen unit vectors and complex trace modulus reproduce §II. The supremum equals the maximum for each state because this setting space is nonempty and compact and the expectation modulus is continuous. The two centre branches cover all density matrices because the Bloch radius of Bob's marginal is at most one. The upper-bound and positive-error clauses express the least upper bound at every centre length as in Figure 2. Alice-side unitary rotations preserve the optimized CHSH value and rotate the centre, so using lengths captures the same envelope for arbitrary orientations. The authors prove only the canonical case in Theorem 1 and present the general case as a conjecture. The later TrureTuring theorem addresses both clauses. Conjecture 2, the numerical negativity bound and the higher-dimensional outlook concern separate assertions.",
+  "source_digest": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e",
+  "target_id": "proposition"
+}

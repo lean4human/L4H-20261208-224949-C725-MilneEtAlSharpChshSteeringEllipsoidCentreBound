@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\mathbf a, & \\|\\mathbf b\\|_2=1,",
+      "id": "alice-ellipsoid-centre",
+      "lean_fragment": "  if chshCentreLength (chshCentreBlochB ρ) = 1 then chshCentreBlochA ρ\n  else fun i =>\n    (chshCentreBlochA ρ i - ∑ j, chshCentreCorrelation ρ i j * chshCentreBlochB ρ j) /\n      (1 - chshCentreLength (chshCentreBlochB ρ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To define $\\beta(\\rho)$, take the maximum of $|\\operatorname{tr}(\\rho\\mathcal B)|$ over four independent unit directions",
+      "id": "chsh-measurement",
+      "lean_fragment": "  sSup {r : ℝ | ∃ a a' b b' : ChshCentreDirection,\n    chshCentreLength a = 1 ∧ chshCentreLength a' = 1 ∧\n      chshCentreLength b = 1 ∧ chshCentreLength b' = 1 ∧\n      r = ‖Matrix.trace (ρ * chshCentreBell a a' b b')‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every two-qubit density matrix",
+      "id": "general-upper-bound",
+      "lean_fragment": "  (∀ ρ : ChshCentreTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    chshCentreBeta ρ ≤ chshCentreBound (chshCentreLength (chshCentreVector ρ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $t\\in[0,1]$ and every $\\varepsilon>0$, there is a two-qubit density matrix $\\rho$ with centre length exactly $t$ and $\\beta(\\rho)>B(t)-\\varepsilon$.",
+      "id": "pointwise-sharpness",
+      "lean_fragment": "  (∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∀ ε : ℝ, 0 < ε →\n    ∃ ρ : ChshCentreTwoQubit, ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧\n      chshCentreLength (chshCentreVector ρ) = t ∧\n      chshCentreBound t - ε < chshCentreBeta ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ecd5538d2f54f95233407ca841165db0958fe79",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the general-state bound and the least upper bound at each centre length explicit, including states with a pure Bob marginal.",
+      "credit": "Antony Milne, David Jennings, Sania Jevtic and Terry Rudolph posed Conjecture 1 in arXiv:1404.3951v2, §V, p. 3, and proved the canonical-state case in Theorem 1. Jevtic, Pusey, Jennings and Rudolph gave the general centre convention. TrureTuring later proved the general bound and pointwise tightness in SteeringEllipsoidCHSH.result.",
+      "motivation": "A state's steering ellipsoid gives a geometric bound on its achievable CHSH correlations. The conjectured envelope gives the cutoff c = 1/2 for the existence of a CHSH-violating state at a prescribed centre length.",
+      "statement": "For every two-qubit density matrix $\\rho$, let $c$ be the Euclidean distance of the centre of Alice’s steering ellipsoid from the origin. The Clauser–Horne–Shimony–Holt (CHSH) value satisfies\n$$\n\\beta(\\rho)\\le B(c),\\qquad B(t)=\\max\\{2\\sqrt{2(1-t)},\\,2\\}.\n$$\nFor every $t\\in[0,1]$ and every $\\varepsilon>0$, there is a two-qubit density matrix $\\rho$ with centre length exactly $t$ and $\\beta(\\rho)>B(t)-\\varepsilon$.",
+      "title": "Milne–Jennings–Jevtic–Rudolph Conjecture 1 on the Sharp CHSH Bound from the Steering Ellipsoid Centre"
+    },
+    "zh": {
+      "contribution": "目标明确写出一般双量子比特态的上界和每个中心距离处的最小上界，并覆盖 Bob 的约化态为纯态的情形。",
+      "credit": "Antony Milne、David Jennings、Sania Jevtic 和 Terry Rudolph 在 arXiv:1404.3951v2 第 V 节第 3 页提出猜想 1，并在定理 1 证明规范态情形。Jevtic、Pusey、Jennings 和 Rudolph 给出一般态的中心公式。TrureTuring 的 SteeringEllipsoidCHSH.result 后来证明了一般上界和逐点最优性。",
+      "motivation": "Alice 的量子导引椭球中心距离控制可达到的 CHSH 关联。猜想的上包络给出在指定中心距离下存在违反 CHSH 不等式的量子态的临界值 c = 1/2。",
+      "statement": "对任意双量子比特密度矩阵 $\\rho$，记 $c$ 为 Alice 的量子导引椭球中心到原点的欧氏距离。Clauser–Horne–Shimony–Holt（CHSH）值满足\n$$\n\\beta(\\rho)\\le B(c),\\qquad B(t)=\\max\\{2\\sqrt{2(1-t)},\\,2\\}.\n$$\n对每个 $t\\in[0,1]$ 和每个 $\\varepsilon>0$，都存在一个双量子比特密度矩阵 $\\rho$，其椭球中心距离恰为 $t$ 且 $\\beta(\\rho)>B(t)-\\varepsilon$。",
+      "title": "Milne–Jennings–Jevtic–Rudolph 关于量子导引椭球中心给出的 CHSH 最优上界的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224949-C725-MilneEtAlSharpChshSteeringEllipsoidCentreBound",
+  "review_scope": {
+    "boundary_cases": "Pure Bob marginals give a single-point ellipsoid. The fibre quantifier includes t = 0 and t = 1 and covers both sides of the branch point t = 1/2. It expresses least upper bounds, with approximating states allowed above the branch point.",
+    "correspondence": {
+      "conclusion": "The optimized CHSH value is bounded by the displayed envelope, and states with centre length exactly t approach that envelope to arbitrarily small positive error.",
+      "correspondence": "The fixed proposition uses the same tensor order, Pauli traces, unit-direction setting set, centre formula and bound. Its real supremum equals the paper's maximum by compactness and continuity.",
+      "definitions": "§II defines β by the modulus of the CHSH expectation optimized over four directions. §I and the cited companion paper identify Alice's centre, with the single-point convention for a pure Bob marginal.",
+      "hypotheses": "A positive semidefinite trace-one operator on C² ⊗ C², with no marginal restriction. The pointwise quantifier ranges over t ∈ [0,1] and ε > 0.",
+      "reviewer": "site-review-YdTvOLDm8yAf4QcnKSkuxRg1VOwhoDzU_j3hVZtAlfI",
+      "scope": "Conjecture 1 as stated for general two-qubit states, with 'tightly' read pointwise as in Figure 2. Conjecture 2 treats the separate fully entangled fraction objective.",
+      "source_statement": "Milne et al., arXiv:1404.3951v2, §V, Conjecture 1. For a general two-qubit state with Alice's ellipsoid centred at c-vector, β(ρ) is tightly bounded by max{2√(2(1−c)), 2}. Figure 2 plots this envelope against the centre length c."
+    },
+    "dependencies": "The target defines its Pauli, Bloch, centre and CHSH quantities directly using Mathlib. Later proof evidence is D5.S3.Quantum.Entanglement.SteeringEllipsoidCHSH.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+    "domains": "Complex matrices indexed by two qubits, real directions in three coordinates, and real centre lengths and error tolerances.",
+    "nonvacuity": "The CHSH optimization is over a nonempty compact product of four spheres. The pinned proof constructs density matrices with every prescribed centre length in [0,1].",
+    "preparer": "site-publication-3ecd5538d2f54f95233407ca841165db0958fe79",
+    "reviewer": "site-review-YdTvOLDm8yAf4QcnKSkuxRg1VOwhoDzU_j3hVZtAlfI",
+    "source_sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e",
+    "target_digest": "c50f2c923fe238a8c40d1728df78cadf357bbd68c8076648646e2ba94bbdb364"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antony Milne",
+      "David Jennings",
+      "Sania Jevtic",
+      "Terry Rudolph"
+    ],
+    "locator": "arXiv:1404.3951v2, §V, Conjecture 1, printed and PDF p. 3. Figure 2 (top), p. 4, plots the conjectured envelope.",
+    "path": "README.md",
+    "prior_credit": "Milne, Jennings, Jevtic, and Rudolph proposed Conjecture 1 and proved the canonical-state bound in their Theorem 1. Jevtic, Pusey, Jennings, and Rudolph gave the general steering-ellipsoid centre formula, including the pure-marginal convention. TrureTuring’s cited proof establishes the full general-state upper bound and sharpness at every centre length.",
+    "revision": "3ecd5538d2f54f95233407ca841165db0958fe79",
+    "sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e"
+  },
+  "source_digest": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e",
+  "sources": {
+    "README.md": {
+      "sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\n\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev ChshCentreQubit := Matrix (Fin 2) (Fin 2) ℂ\nabbrev ChshCentreTwoQubit := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\nabbrev ChshCentreDirection := Fin 3 → ℝ\n\n/-- The Pauli matrices in the order X, Y, Z, with Y = iXZ. -/\nnoncomputable def chshCentrePauli : Fin 3 → ChshCentreQubit :=\n  let X : ChshCentreQubit := !![0, 1; 1, 0]\n  let Z : ChshCentreQubit := !![1, 0; 0, -1]\n  ![X, Complex.I • (X * Z), Z]\n\nnoncomputable def chshCentreLength (v : ChshCentreDirection) : ℝ :=\n  Real.sqrt (∑ i, v i ^ 2)\n\n/-- Alice's Bloch vector, Bob's Bloch vector, and the correlation matrix entries. -/\nnoncomputable def chshCentreBlochA (ρ : ChshCentreTwoQubit) (i : Fin 3) : ℝ :=\n  (Matrix.trace (ρ * (chshCentrePauli i ⊗ₖ (1 : ChshCentreQubit)))).re\n\nnoncomputable def chshCentreBlochB (ρ : ChshCentreTwoQubit) (j : Fin 3) : ℝ :=\n  (Matrix.trace (ρ * ((1 : ChshCentreQubit) ⊗ₖ chshCentrePauli j))).re\n\nnoncomputable def chshCentreCorrelation (ρ : ChshCentreTwoQubit) (i j : Fin 3) : ℝ :=\n  (Matrix.trace (ρ * (chshCentrePauli i ⊗ₖ chshCentrePauli j))).re\n\nopen Classical in\n/-- Alice's steering ellipsoid is a point when Bob's marginal is pure. -/\nnoncomputable def chshCentreVector (ρ : ChshCentreTwoQubit) : ChshCentreDirection :=\n  if chshCentreLength (chshCentreBlochB ρ) = 1 then chshCentreBlochA ρ\n  else fun i =>\n    (chshCentreBlochA ρ i - ∑ j, chshCentreCorrelation ρ i j * chshCentreBlochB ρ j) /\n      (1 - chshCentreLength (chshCentreBlochB ρ) ^ 2)\n\nnoncomputable def chshCentreSpin (v : ChshCentreDirection) : ChshCentreQubit :=\n  ∑ i, (v i : ℂ) • chshCentrePauli i\n\nnoncomputable def chshCentreBell (a a' b b' : ChshCentreDirection) : ChshCentreTwoQubit :=\n  chshCentreSpin a ⊗ₖ chshCentreSpin (b + b') +\n    chshCentreSpin a' ⊗ₖ chshCentreSpin (b - b')\n\n/-- The absolute CHSH expectation optimized over all four unit directions. -/\nnoncomputable def chshCentreBeta (ρ : ChshCentreTwoQubit) : ℝ :=\n  sSup {r : ℝ | ∃ a a' b b' : ChshCentreDirection,\n    chshCentreLength a = 1 ∧ chshCentreLength a' = 1 ∧\n      chshCentreLength b = 1 ∧ chshCentreLength b' = 1 ∧\n      r = ‖Matrix.trace (ρ * chshCentreBell a a' b b')‖}\n\nnoncomputable def chshCentreBound (t : ℝ) : ℝ :=\n  max (2 * Real.sqrt (2 * (1 - t))) 2\n\n/-- Milne–Jennings–Jevtic–Rudolph, Conjecture 1, including sharpness at each centre length. -/\ndef wishpool_target_prop : Prop :=\n  (∀ ρ : ChshCentreTwoQubit, ρ.PosSemidef → Matrix.trace ρ = 1 →\n    chshCentreBeta ρ ≤ chshCentreBound (chshCentreLength (chshCentreVector ρ))) ∧\n  (∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∀ ε : ℝ, 0 < ε →\n    ∃ ρ : ChshCentreTwoQubit, ρ.PosSemidef ∧ Matrix.trace ρ = 1 ∧\n      chshCentreLength (chshCentreVector ρ) = t ∧\n      chshCentreBound t - ε < chshCentreBeta ρ)\n",
+    "state": "preparing",
+    "target_digest": "c50f2c923fe238a8c40d1728df78cadf357bbd68c8076648646e2ba94bbdb364"
+  },
+  "target_id": "proposition"
+}

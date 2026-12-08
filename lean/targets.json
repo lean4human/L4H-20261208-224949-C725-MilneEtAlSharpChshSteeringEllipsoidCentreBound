@@ -24,6 +24,30 @@
           "value": "椭球中心距离决定具有该距离的所有量子态的 CHSH 最优上包络。给定中心距离时，存在违反 CHSH 不等式的状态的精确阈值为 $c=1/2$。"
         }
       },
+      "review": {
+        "boundary_cases": "Pure Bob marginals give a single-point ellipsoid. The fibre quantifier includes t = 0 and t = 1 and covers both sides of the branch point t = 1/2. It expresses least upper bounds, with approximating states allowed above the branch point.",
+        "correspondence": {
+          "conclusion": "The optimized CHSH value is bounded by the displayed envelope, and states with centre length exactly t approach that envelope to arbitrarily small positive error.",
+          "correspondence": "The fixed proposition uses the same tensor order, Pauli traces, unit-direction setting set, centre formula and bound. Its real supremum equals the paper's maximum by compactness and continuity.",
+          "definitions": "§II defines β by the modulus of the CHSH expectation optimized over four directions. §I and the cited companion paper identify Alice's centre, with the single-point convention for a pure Bob marginal.",
+          "hypotheses": "A positive semidefinite trace-one operator on C² ⊗ C², with no marginal restriction. The pointwise quantifier ranges over t ∈ [0,1] and ε > 0.",
+          "reviewer": "site-review-YdTvOLDm8yAf4QcnKSkuxRg1VOwhoDzU_j3hVZtAlfI",
+          "scope": "Conjecture 1 as stated for general two-qubit states, with 'tightly' read pointwise as in Figure 2. Conjecture 2 treats the separate fully entangled fraction objective.",
+          "source_statement": "Milne et al., arXiv:1404.3951v2, §V, Conjecture 1. For a general two-qubit state with Alice's ellipsoid centred at c-vector, β(ρ) is tightly bounded by max{2√(2(1−c)), 2}. Figure 2 plots this envelope against the centre length c."
+        },
+        "dependencies": "The target defines its Pauli, Bloch, centre and CHSH quantities directly using Mathlib. Later proof evidence is D5.S3.Quantum.Entanglement.SteeringEllipsoidCHSH.result at e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+        "domains": "Complex matrices indexed by two qubits, real directions in three coordinates, and real centre lengths and error tolerances.",
+        "evidence": {
+          "audit_sha256": "aec1c34b5871687c89f19584119835a59aab3eadc38b8c5ffcebabd007182e3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cfc587562993fd15a35048504b7482f8d777df185cc9a3f7cf13094e21dde91a"
+        },
+        "nonvacuity": "The CHSH optimization is over a nonempty compact product of four spheres. The pinned proof constructs density matrices with every prescribed centre length in [0,1].",
+        "preparer": "site-publication-3ecd5538d2f54f95233407ca841165db0958fe79",
+        "reviewer": "site-review-YdTvOLDm8yAf4QcnKSkuxRg1VOwhoDzU_j3hVZtAlfI",
+        "source_sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e",
+        "target_digest": "c50f2c923fe238a8c40d1728df78cadf357bbd68c8076648646e2ba94bbdb364"
+      },
       "source": {
         "authors": [
           "Antony Milne",
@@ -37,7 +61,7 @@
         "revision": "3ecd5538d2f54f95233407ca841165db0958fe79",
         "sha256": "cbf0eb039be9d2e048bb29b1544b99a92cbe5a5b848da2778aa3b51b29f0d17e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c50f2c923fe238a8c40d1728df78cadf357bbd68c8076648646e2ba94bbdb364"
     }
   }
